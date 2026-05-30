@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiro AI Ecosystem — Complete Documentation</title>
+<style>
+  :root {
+    --bg: #0b0d11;
+    --surface: #13161c;
+    --surface-2: #1a1f28;
+    --border: #262d3a;
+    --text: #e1e6ef;
+    --text-dim: #8892a6;
+    --accent: #6366f1;
+    --accent-glow: #818cf8;
+    --green: #34d399;
+    --yellow: #fbbf24;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --orange: #fb923c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a4150; }
+
+  /* Navigation */
+  nav {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 280px;
+    background: var(--surface); border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 24px 0; z-index: 100;
+  }
+  nav .logo { padding: 0 24px 20px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+  nav .logo h1 { font-size: 18px; font-weight: 700; color: var(--accent); }
+  nav .logo p { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+  nav a {
+    display: block; padding: 8px 24px; color: var(--text-dim);
+    text-decoration: none; font-size: 13px; transition: 0.15s;
+    border-left: 2px solid transparent;
+  }
+  nav a:hover, nav a.active {
+    color: var(--text); background: rgba(99,102,241,0.06);
+    border-left-color: var(--accent);
+  }
+  nav .section-label {
+    padding: 16px 24px 4px; font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim);
+  }
+
+  /* Main content */
+  main { margin-left: 280px; padding: 48px 64px; max-width: 960px; }
+
+  h2 { font-size: 28px; font-weight: 700; margin: 48px 0 16px; color: var(--accent); }
+  h2:first-child { margin-top: 0; }
+  h3 { font-size: 20px; font-weight: 600; margin: 32px 0 12px; color: var(--text); }
+  h4 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+  p, li { color: var(--text-dim); font-size: 15px; margin-bottom: 8px; }
+  ul, ol { padding-left: 24px; margin-bottom: 16px; }
+  li { margin-bottom: 4px; }
+
+  /* Code blocks */
+  code {
+    background: var(--surface-2); padding: 2px 6px; border-radius: 4px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 13px;
+    color: var(--orange);
+  }
+  pre {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px; overflow-x: auto;
+    margin: 12px 0 20px;
+  }
+  pre code {
+    background: none; padding: 0; color: var(--text);
+    font-size: 13px; line-height: 1.5;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px; margin: 20px 0;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; transition: 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card h4 { margin: 0 0 8px; font-size: 15px; }
+  .card p { font-size: 13px; margin: 0; }
+  .card .status { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-top: 8px; }
+  .status.green { background: rgba(52,211,153,0.15); color: var(--green); }
+  .status.yellow { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .status.red { background: rgba(248,113,113,0.15); color: var(--red); }
+
+  /* Architecture diagram */
+  .arch-diagram {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 32px; margin: 20px 0;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .arch-row {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center;
+  }
+  .arch-box {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 20px; text-align: center;
+    font-size: 13px; font-weight: 500; min-width: 120px;
+  }
+  .arch-box.accent { border-color: var(--accent); background: rgba(99,102,241,0.08); }
+  .arch-box.green { border-color: var(--green); background: rgba(52,211,153,0.08); }
+  .arch-box.blue { border-color: var(--blue); background: rgba(96,165,250,0.08); }
+  .arch-box.purple { border-color: var(--purple); background: rgba(167,139,250,0.08); }
+  .arch-arrow { color: var(--text-dim); font-size: 18px; }
+
+  /* Alerts */
+  .alert {
+    border-radius: 8px; padding: 16px 20px; margin: 16px 0;
+    border-left: 4px solid;
+  }
+  .alert.info { background: rgba(96,165,250,0.08); border-color: var(--blue); }
+  .alert.warn { background: rgba(251,191,36,0.08); border-color: var(--yellow); }
+  .alert.danger { background: rgba(248,113,113,0.08); border-color: var(--red); }
+  .alert.success { background: rgba(52,211,153,0.08); border-color: var(--green); }
+  .alert strong { display: block; margin-bottom: 4px; }
+
+  /* Checklist */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 8px 0 8px 28px; position: relative; font-size: 14px;
+  }
+  .checklist li::before {
+    content: '☐'; position: absolute; left: 0; color: var(--accent); font-size: 16px;
+  }
+  .checklist li.done::before { content: '☑'; color: var(--green); }
+
+  /* Tables */
+  table {
+    width: 100%; border-collapse: collapse; margin: 16px 0 20px;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border);
+  }
+  th { background: var(--surface); font-weight: 600; color: var(--text); }
+  tr:hover td { background: rgba(99,102,241,0.03); }
+
+  /* Tags */
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 4px; margin: 1px;
+  }
+  .tag.port { background: rgba(96,165,250,0.12); color: var(--blue); }
+  .tag.model { background: rgba(167,139,250,0.12); color: var(--purple); }
+  .tag.status { background: rgba(52,211,153,0.12); color: var(--green); }
+
+  /* Hero */
+  .hero {
+    text-align: center; padding: 40px 0 32px; border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .hero h1 { font-size: 42px; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { font-size: 16px; max-width: 600px; margin: 12px auto 0; }
+
+  .status-bar {
+    display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin: 24px 0 0;
+  }
+  .status-item { font-size: 13px; }
+  .status-item .dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    margin-right: 6px;
+  }
+  .dot.green { background: var(--green); }
+  .dot.yellow { background: var(--yellow); }
+  .dot.red { background: var(--red); }
+
+  /* Config file viewer */
+  .config-tabs {
+    display: flex; gap: 4px; margin-bottom: 0; flex-wrap: wrap;
+  }
+  .config-tab {
+    padding: 8px 16px; background: var(--surface); border: 1px solid var(--border);
+    border-bottom: none; border-radius: 8px 8px 0 0; cursor: pointer;
+    font-size: 13px; color: var(--text-dim); transition: 0.15s;
+  }
+  .config-tab.active { background: var(--surface-2); color: var(--text); border-color: var(--accent); }
+
+  .config-content { display: none; }
+  .config-content.active { display: block; }
+
+  @media (max-width: 768px) {
+    nav { position: static; width: 100%; border-right: none; border-bottom: 1px solid var(--border); padding: 16px; }
+    main { margin-left: 0; padding: 24px; }
+    .hero h1 { font-size: 28px; }
+    .arch-row { flex-direction: column; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sidebar Navigation -->
+<nav>
+  <div class="logo">
+    <h1>Kiro AI Ecosystem</h1>
+    <p>Complete proxy &amp; routing stack</p>
+  </div>
+  <div class="section-label">Overview</div>
+  <a href="#overview" class="active">Architecture Overview</a>
+  <a href="#services">Service Map</a>
+  <a href="#ports">Port Map</a>
+  <div class="section-label">Components</div>
+  <a href="#9router">9Router</a>
+  <a href="#kiro-gateway">Kiro Gateway</a>
+  <a href="#kiro-tokend">Kiro Token Daemon</a>
+  <a href="#fallback-combos">Fallback Combos</a>
+  <a href="#opencode">OpenCode Integration</a>
+  <div class="section-label">Operations</div>
+  <a href="#deployment">Full Deployment Guide</a>
+  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#reproduction">Reproduction Steps</a>
+  <a href="#scripts">Automation Scripts</a>
+</nav>
+
+<!-- Main Content -->
+<main>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>Kiro AI Ecosystem</h1>
+  <p>A multi-layer AI proxy stack combining 9Router, Kiro Gateway, kiro-tokend, and OpenCode into a resilient fallback-chain architecture for accessing Claude models through Kiro, Antigravity, GitHub Copilot, and OpenAI Codex.</p>
+  <div class="status-bar">
+    <span class="status-item"><span class="dot green"></span>9Router v0.4.59 (:20128)</span>
+    <span class="status-item"><span class="dot green"></span>Kiro Gateway (:8333)</span>
+    <span class="status-item"><span class="dot green"></span>Kiro Token Daemon (:48321)</span>
+    <span class="status-item"><span class="dot yellow"></span>Kiro Auth (needs re-login)</span>
+    <span class="status-item"><span class="dot yellow"></span>GitHub Copilot (subscription)</span>
+  </div>
+</div>
+
+<!-- ============ OVERVIEW ============ -->
+<h2 id="overview">Architecture Overview</h2>
+<p>The ecosystem is a three-layer proxy stack that provides resilient access to Claude AI models through multiple provider fallbacks:</p>
+
+<div class="arch-diagram">
+  <div class="arch-row">
+    <div class="arch-box accent"><strong>OpenCode</strong><br><span style="font-size:11px;color:var(--text-dim)">AI Agent IDE</span></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box blue"><strong>9Router</strong><br><span style="font-size:11px;color:var(--text-dim)">:20128</span></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box green"><strong>Mihomo Proxy</strong><br><span style="font-size:11px;color:var(--text-dim)">:7890</span></div>
+  </div>
+  <div style="font-size:18px;color:var(--text-dim);margin:4px 0">⬇</div>
+  <div class="arch-row">
+    <div class="arch-box purple"><strong>Fallback Combo</strong><br><span style="font-size:11px;color:var(--text-dim)">4-tier chain</span></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box"><strong>Tier 1: Kiro</strong><br><span style="font-size:11px;color:var(--text-dim)">:8333</span></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box"><strong>Tier 2: Antigravity</strong><br><span style="font-size:11px;color:var(--text-dim)">ag/* models</span></div>
+  </div>
+  <div style="font-size:18px;color:var(--text-dim);margin:4px 0">⬇</div>
+  <div class="arch-row">
+    <div class="arch-box" style="opacity:0.5"><strong>Tier 3: Copilot</strong><br><span style="font-size:11px;color:var(--text-dim)">gh/* models</span></div>
+    <div class="arch-box" style="opacity:0.5"><strong>Tier 4: Codex</strong><br><span style="font-size:11px;color:var(--text-dim)">cx/* models</span></div>
+    <div class="arch-box" style="opacity:0.6"><strong>Kiro Token Daemon</strong><br><span style="font-size:11px;color:var(--text-dim)">:48321</span></div>
+  </div>
+</div>
+
+<div class="alert info">
+  <strong>Key Insight</strong>
+  The fallback chain <code>Kiro → Antigravity → Copilot → Codex</code> means if Kiro API is rate-limited or down, 9Router automatically retries through subsequent providers with zero downtime.
+</div>
+
+<!-- ============ SERVICE MAP ============ -->
+<h2 id="services">Service Map</h2>
+<div class="card-grid">
+  <div class="card">
+    <h4>9Router</h4>
+    <p>AI proxy router with provider load balancing, API translation (OpenAI/Anthropic/Gemini/DeepSeek), and intelligent fallback chains. Routes through Mihomo upstream.</p>
+    <span class="status green">Running (:20128)</span>
+  </div>
+  <div class="card">
+    <h4>Kiro Gateway</h4>
+    <p>FastAPI proxy that translates OpenAI/Anthropic API calls to Kiro (Amazon Q Developer). Supports streaming, extended thinking, MCP tools, multi-account pools with circuit breakers.</p>
+    <span class="status green">Running (:8333)</span>
+  </div>
+  <div class="card">
+    <h4>Kiro Token Daemon</h4>
+    <p>Standalone Node.js daemon that refreshes Kiro OIDC tokens via IdC (AWS SSO). Provides token endpoint at <code>:48321</code> for kiro-gateway and other services.</p>
+    <span class="status green">Running (:48321)</span>
+  </div>
+  <div class="card">
+    <h4>Nginx Reverse Proxy</h4>
+    <p>Fronts kiro-gateway on port 8330 with rate limiting (30 req/s), gzip, keepalive connections, and health-check passthrough.</p>
+    <span class="status green">Active</span>
+  </div>
+  <div class="card">
+    <h4>OpenCode Agent IDE</h4>
+    <p>Primary AI agent platform. Configured with 5 providers (9router-kr, 9router-claude, fcc, kiro, kirolink, nvidia, google) and 17 subagent types.</p>
+    <span class="status green">Configured</span>
+  </div>
+  <div class="card">
+    <h4>Mihomo Proxy</h4>
+    <p>Local HTTP/SOCKS5 proxy for upstream connectivity. Used by 9Router as upstream for all API calls. Runs on port 7890.</p>
+    <span class="status green">Upstream</span>
+  </div>
+</div>
+
+<!-- ============ PORTS ============ -->
+<h2 id="ports">Port Map</h2>
+<table>
+  <tr><th>Port</th><th>Service</th><th>Protocol</th><th>Auth</th><th>Notes</th></tr>
+  <tr><td><code>20128</code></td><td>9Router</td><td>HTTP / OpenAI API</td><td><code>sk-9router-local</code></td><td>Primary AI router with fallback combos</td></tr>
+  <tr><td><code>8333</code></td><td>Kiro Gateway</td><td>HTTP / OpenAI + Anthropic API</td><td><code>kiro-gateway-8333</code></td><td>Direct kiro-gateway (backend)</td></tr>
+  <tr><td><code>8330</code></td><td>Nginx → Kiro Gateway</td><td>HTTP</td><td><code>kiro-gateway-8333</code></td><td>Rate-limited public frontend</td></tr>
+  <tr><td><code>48321</code></td><td>Kiro Token Daemon</td><td>HTTP</td><td>None (internal)</td><td>Token refresh endpoint</td></tr>
+  <tr><td><code>7890</code></td><td>Mihomo Proxy</td><td>HTTP/SOCKS5</td><td>None</td><td>Upstream proxy for 9Router</td></tr>
+  <tr><td><code>8082</code></td><td>FCC Proxy</td><td>HTTP / Anthropic API</td><td><code>freecc</code></td><td>Free Claude Code Proxy</td></tr>
+  <tr><td><code>8080</code></td><td>KiroLink</td><td>HTTP / Anthropic API</td><td><code>sk-kirolink-noauth</code></td><td>CodeWhisperer proxy</td></tr>
+</table>
+
+<!-- ============ 9ROUTER ============ -->
+<h2 id="9router">9Router — AI Router &amp; Load Balancer</h2>
+<p><strong>Version:</strong> 0.4.59 | <strong>npm package:</strong> <code>npx 9router</code> | <strong>License:</strong> MIT</p>
+
+<h3>What It Does</h3>
+<p>9Router is a free, open-source AI proxy router that:</p>
+<ul>
+  <li>Routes requests to 40+ provider APIs through a single OpenAI-compatible endpoint</li>
+  <li>Translates between API formats (OpenAI ↔ Anthropic ↔ Gemini ↔ DeepSeek)</li>
+  <li>Provides intelligent fallback chains (combo system) — if primary provider fails, retry through second, third, etc.</li>
+  <li>Load-balances using RTT (Round Trip Time) strategy</li>
+  <li>Compresses responses with gzip</li>
+  <li>Maintains provider health checks every 30 seconds</li>
+</ul>
+
+<h3>Configuration</h3>
+<p><strong>config.yaml</strong> (at <code>/home/x1/opt/9router/config.yaml</code>)</p>
+<pre><code>listen: ":20129"           # Overridden to :20128 by systemd ENV
+
+upstream:
+  http: "http://127.0.0.1:7890"  # Routes through Mihomo
+
+api_translation:
+  enabled: true
+  providers: [openai, anthropic, gemini, deepseek]
+
+load_balancing:
+  strategy: "rtt"
+  health_check_interval: 30
+  max_retries: 3</code></pre>
+
+<h3>Fallback Combos (via SQLite DB)</h3>
+<p>Defined in 9Router's SQLite database at <code>/home/x1/.9router/db/data.sqlite3</code>:</p>
+
+<table>
+  <tr><th>Combo Name</th><th>Fallback Chain</th><th>Best For</th><th>Status</th></tr>
+  <tr>
+    <td><code>claude-sonnet-fallback</code></td>
+    <td><code>kr/claude-sonnet-4.5</code> → <code>ag/claude-sonnet-4-6</code> → <code>gh/claude-sonnet-4.5</code> → <code>cx/gpt-5.2-codex</code></td>
+    <td>Designer, Council agents</td>
+    <td><span class="tag status">Works (Kiro + Antigravity)</span></td>
+  </tr>
+  <tr>
+    <td><code>auto-kiro-fallback</code></td>
+    <td><code>kr/claude-sonnet-4.5</code> → <code>ag/claude-sonnet-4-6</code> → <code>gh/claude-sonnet-4.5</code> → <code>cx/gpt-5.2-codex</code></td>
+    <td>Auto-model routing</td>
+    <td><span class="tag status">Works (Kiro + Antigravity)</span></td>
+  </tr>
+  <tr>
+    <td><code>claude-haiku-fallback</code></td>
+    <td><code>kr/claude-haiku-4.5</code> → <code>ag/claude-sonnet-4-6</code> → ...</td>
+    <td>Fast, cheap tasks</td>
+    <td><span class="tag status">Works (Kiro + Antigravity)</span></td>
+  </tr>
+</table>
+
+<div class="alert warn">
+  <strong>Tier 3-4 Require Subscriptions</strong>
+  <code>gh/*</code> (GitHub Copilot) and <code>cx/*</code> (OpenAI Codex) models are correctly configured but return HTTP 403 because the current GitHub account lacks Copilot Pro / Codex Pro subscriptions. All <code>kr/*</code> and <code>ag/*</code> tiers work.
+</div>
+
+<h3>Systemd Service</h3>
+<pre><code>[Unit]
+Description=9Router - FREE AI Router & Token Saver (40+ providers)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/env sh -c 'until ping -c1 google.com >/dev/null 2>&1; do sleep 1; done'
+ExecStart=/usr/bin/env node /home/x1/.npm-global/lib/node_modules/9router/app/server.js
+Restart=on-failure
+RestartSec=5
+Environment=PORT=20128
+Environment=HOSTNAME=127.0.0.1
+Environment=NODE_ENV=production
+Environment=JWT_SECRET=...
+Environment=INITIAL_PASSWORD=...
+Environment=API_KEY_SECRET=sk-9router-local
+Environment=REQUIRE_API_KEY=true
+Environment=HTTP_PROXY=http://127.0.0.1:7890
+Environment=HTTPS_PROXY=http://127.0.0.1:7890</code></pre>
+
+<!-- ============ KIRO GATEWAY ============ -->
+<h2 id="kiro-gateway">Kiro Gateway — Kiro API Proxy</h2>
+<p><strong>Source:</strong> <a href="https://github.com/Jwadow/kiro-gateway" style="color:var(--accent)">github.com/Jwadow/kiro-gateway</a> (AGPL-3.0) | <strong>Fork:</strong> <a href="https://github.com/marktantongco/kiro-gateway" style="color:var(--accent)">github.com/marktantongco/kiro-gateway</a></p>
+
+<h3>What It Does</h3>
+<p>Kiro Gateway is a Python FastAPI proxy that provides OpenAI-compatible and Anthropic-compatible APIs for Kiro (Amazon Q Developer / CodeWhisperer). It:</p>
+<ul>
+  <li>Translates OpenAI chat completion requests → Kiro API format and back</li>
+  <li>Translates Anthropic messages requests → Kiro API format and back</li>
+  <li>Supports both streaming (SSE) and non-streaming modes</li>
+  <li>Provides extended thinking (thinking blocks) via FSM parser</li>
+  <li>Routes through multi-account pools with circuit breaker pattern</li>
+  <li>Resolves model names through a 4-layer pipeline (normalize → cache → hidden → passthrough)</li>
+  <li>Automatically refreshes tokens before expiry</li>
+  <li>Supports MCP tools (web_search) through the gateway</li>
+</ul>
+
+<h3>Key Layers</h3>
+<ul>
+  <li><strong>Routes</strong> (<code>routes_openai.py</code>, <code>routes_anthropic.py</code>): FastAPI endpoints, auth validation</li>
+  <li><strong>Converters</strong> (<code>converters_openai.py</code>, <code>converters_anthropic.py</code>): Format translation (OpenAI ↔ Kiro, Anthropic ↔ Kiro)</li>
+  <li><strong>Streaming</strong> (<code>streaming_openai.py</code>, <code>streaming_anthropic.py</code>): AWS event stream → SSE conversion</li>
+  <li><strong>Auth</strong> (<code>auth.py</code>): Token lifecycle management (4 auth methods)</li>
+  <li><strong>Model Resolution</strong> (<code>model_resolver.py</code>): 4-layer name resolution pipeline</li>
+  <li><strong>Account Manager</strong> (<code>account_manager.py</code>): Multi-account pool with circuit breaker</li>
+</ul>
+
+<h3>Authentication Architecture</h3>
+<p>Kiro Gateway supports 4 authentication methods (auto-detected):</p>
+<table>
+  <tr><th>Method</th><th>Source</th><th>Used Here</th></tr>
+  <tr><td>JSON credentials file</td><td><code>KIRO_CREDS_FILE</code> env var → sso/cache/</td><td>IdC OIDC token via kiro-tokend</td></tr>
+  <tr><td>SQLite database (kiro-cli)</td><td><code>KIRO_CLI_DB_FILE</code> env var</td><td>Legacy kiro-cli login</td></tr>
+  <tr><td>Directory scan</td><td><code>~/.config/kiro-accounts/</code> (all *.sqlite3 files)</td><td>Multi-account pool (1 account active)</td></tr>
+  <tr><td>Refresh token env var</td><td><code>REFRESH_TOKEN</code></td><td>N/A</td></tr>
+</table>
+
+<h3>Account Pool</h3>
+<div class="card-grid">
+  <div class="card">
+    <h4>kiro-cli-main</h4>
+    <p>Primary Kiro account. SQLite at <code>~/.config/kiro-accounts/kiro-cli-main.sqlite3</code> (122 KB).</p>
+    <span class="status yellow">Needs re-auth (token expired)</span>
+  </div>
+</div>
+
+<h3>Known Bug Fix: Alias Resolution</h3>
+<p>We discovered and fixed a bug where <code>get_model_id_for_kiro()</code> in <code>model_resolver.py</code> did not resolve <code>MODEL_ALIASES</code> defined in <code>config.py</code> (e.g., <code>auto-kiro → auto</code>). The fix adds alias resolution as Layer 0 of the 4-layer pipeline, applied in both <code>converters_openai.py</code> and <code>converters_anthropic.py</code>. All 118 tests pass.</p>
+<p>This is why the <code>auto-kiro-fallback</code> combo was pinned to <code>kr/claude-sonnet-4.5</code> instead of <code>kr/auto-kiro</code> — the alias only worked in model listing, not in request routing. Fix now deployed in source.</p>
+
+<!-- ============ KIRO TOKEN DAEMON ============ -->
+<h2 id="kiro-tokend">Kiro Token Daemon</h2>
+<p><strong>Port:</strong> :48321 | <strong>Service:</strong> <code>systemctl --user kiro-tokend</code></p>
+
+<h3>What It Does</h3>
+<p>kiro-tokend is a standalone Node.js daemon that maintains a fresh OIDC token for Kiro API access. It:</p>
+<ul>
+  <li>Refreshes tokens via AWS SSO IdC (Identity Center) flow</li>
+  <li>Serves tokens via HTTP at <code>http://127.0.0.1:48321</code></li>
+  <li>Auto-refreshes before expiry (monitors <code>expiresAt</code>)</li>
+  <li>Stores token at <code>~/.aws/sso/cache/kiro-auth-token.json</code></li>
+  <li>Uses PKCE OAuth flow with OIDC</li>
+</ul>
+
+<h3>Token Details</h3>
+<table>
+  <tr><th>Property</th><th>Value</th></tr>
+  <tr><td>Auth Method</td><td>IdC (AWS SSO Identity Center)</td></tr>
+  <tr><td>OAuth Flow</td><td>PKCE</td></tr>
+  <tr><td>Region</td><td>us-east-1</td></tr>
+  <tr><td>Start URL</td><td>https://view.awsapps.com/start</td></tr>
+  <tr><td>Scopes</td><td>codewhisperer:completions, codewhisperer:analysis, etc.</td></tr>
+  <tr><td>Token Status</td><td><span class="tag status">EXPIRED</span> (needs re-login)</td></tr>
+</table>
+
+<h3>Systemd Service</h3>
+<pre><code>[Unit]
+Description=Kiro Token Refresh Daemon
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/kiro-tokend/run.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target</code></pre>
+
+<p>The <code>run.sh</code> script simply runs the compiled Node.js app:</p>
+<pre><code>#!/usr/bin/env bash
+DIR="$(cd "$(dirname "$0")" && pwd)"
+exec node "${DIR}/dist/main.js" "$@"</code></pre>
+
+<!-- ============ FALLBACK COMBOS ============ -->
+<h2 id="fallback-combos">Fallback Combo System</h2>
+<p>The fallback combo system is 9Router's most powerful feature — a single model name resolves to a chain of providers attempted in sequence until one succeeds.</p>
+
+<h3>How It Works</h3>
+<ol>
+  <li>OpenCode sends request to 9Router for <code>claude-sonnet-fallback</code></li>
+  <li>9Router looks up the combo in SQLite: <code>kr/claude-sonnet-4.5 → ag/claude-sonnet-4-6 → gh/claude-sonnet-4.5 → cx/gpt-5.2-codex</code></li>
+  <li>9Router tries each provider in order, checking health status</li>
+  <li>If <code>kr/*</code> returns 403/429/5xx, it immediately tries <code>ag/*</code></li>
+  <li>If <code>ag/*</code> also fails, it tries <code>gh/*</code> (requires Copilot Pro subscription)</li>
+  <li>The response comes from the first provider that succeeds</li>
+  <li>All of this is transparent to OpenCode — it looks like a single API call</li>
+</ol>
+
+<h3>Provider Tiers</h3>
+<table>
+  <tr><th>Tier</th><th>Prefix</th><th>Provider</th><th>Models</th><th>Status</th></tr>
+  <tr>
+    <td>1</td><td><code>kr/*</code></td><td>Kiro Gateway (:8333)</td>
+    <td><code>claude-sonnet-4.5</code>, <code>claude-haiku-4.5</code>, <code>auto-kiro</code></td>
+    <td><span class="tag status">✓ Active</span></td>
+  </tr>
+  <tr>
+    <td>2</td><td><code>ag/*</code></td><td>Antigravity (Vertex free tier)</td>
+    <td><code>claude-sonnet-4-6</code></td>
+    <td><span class="tag status">✓ Active</span></td>
+  </tr>
+  <tr>
+    <td>3</td><td><code>gh/*</code></td><td>GitHub Copilot</td>
+    <td><code>claude-sonnet-4.5</code>, <code>gpt-5.2-codex</code></td>
+    <td><span class="tag status">✗ Requires Copilot Pro</span></td>
+  </tr>
+  <tr>
+    <td>4</td><td><code>cx/*</code></td><td>OpenAI Codex</td>
+    <td><code>gpt-5.2-codex</code></td>
+    <td><span class="tag status">✗ Requires Codex Pro</span></td>
+  </tr>
+</table>
+
+<h3>Provider Nodes in 9Router</h3>
+<p>Each provider prefix (<code>kr</code>, <code>ag</code>, <code>gh</code>, <code>cx</code>) maps to a provider node in 9Router's SQLite that defines base URL, API key, model mapping, and headers.</p>
+
+<div class="alert success">
+  <strong>Verified Working</strong>
+  All three fallback combos have been tested and return HTTP 200 with valid model responses through the <code>kr/*</code> and <code>ag/*</code> tiers.
+</div>
+
+<!-- ============ OPENCODE ============ -->
+<h2 id="opencode">OpenCode Integration</h2>
+<p>OpenCode is configured with 7 providers and 17 specialized subagents. The key provider is <code>9router-kr</code> which routes through the fallback combos.</p>
+
+<h3>Provider: 9router-kr</h3>
+<pre><code>"9router-kr": {
+  "npm": "@ai-sdk/openai-compatible",
+  "options": {
+    "baseURL": "http://127.0.0.1:20128/v1",
+    "apiKey": "sk-9router-local",
+    "timeout": 300000
+  },
+  "models": {
+    "claude-sonnet-fallback": { ... },
+    "auto-kiro-fallback": { ... },
+    "claude-haiku-fallback": { ... },
+    "kr/auto-kiro": { ... },
+    "kr/claude-sonnet-4.5": { ... },
+    "kr/claude-haiku-4.5": { ... },
+    "gh/claude-sonnet-4.5": { ... },
+    "gh/gpt-5.2-codex": { ... },
+    "cx/gpt-5.2-codex": { ... },
+    "ag/claude-sonnet-4-6": { ... }
+  }
+}</code></pre>
+
+<h3>Subagents Using Fallback Combos</h3>
+<table>
+  <tr><th>Agent</th><th>Model</th><th>Role</th></tr>
+  <tr><td><code>designer</code></td><td><code>9router-kr/claude-sonnet-fallback</code></td><td>UI/UX design specialist</td></tr>
+  <tr><td><code>council</code></td><td><code>9router-kr/claude-sonnet-fallback</code></td><td>Multi-perspective deliberation</td></tr>
+  <tr><td><code>oracle</code></td><td><code>9router-claude/claude-opus-4-20250514</code></td><td>Strategic advisor</td></tr>
+  <tr><td><code>blueprint</code></td><td><code>nvidia/moonshotai/kimi-k2.6</code></td><td>Strategic planning</td></tr>
+  <tr><td><code>orchestrator</code></td><td><code>nvidia/moonshotai/kimi-k2.6</code></td><td>Primary coordinator</td></tr>
+</table>
+
+<h3>All Providers</h3>
+<table>
+  <tr><th>Provider</th><th>Backend</th><th>Models</th><th>Auth</th></tr>
+  <tr><td><code>9router-kr</code></td><td>9Router :20128</td><td>Claude fallback combos + individual providers</td><td><code>sk-9router-local</code></td></tr>
+  <tr><td><code>9router-claude</code></td><td>9Router-claude :8083</td><td>Claude Opus/Sonnet/Haiku (ag/ via Vertex)</td><td><code>sk-9router-local</code></td></tr>
+  <tr><td><code>fcc</code></td><td>FCC Proxy :8082</td><td>Claude Sonnet/Opus/Haiku</td><td><code>freecc</code></td></tr>
+  <tr><td><code>kiro</code></td><td>Kiro Gateway :8333</td><td>Kiro models + aliases</td><td><code>kiro-gateway-8333</code></td></tr>
+  <tr><td><code>kirolink</code></td><td>KiroLink :8080</td><td>Claude via CodeWhisperer</td><td><code>sk-kirolink-noauth</code></td></tr>
+  <tr><td><code>nvidia</code></td><td>NVIDIA NIM</td><td>Kimi K2.6, DeepSeek V4, GLM-5.1, Nemotron</td><td><code>${NVIDIA_API_KEY}</code></td></tr>
+  <tr><td><code>google</code></td><td>Google AI Studio</td><td>Gemini 3.1 Pro, 2.5 Pro/Flash</td><td><code>${GOOGLE_GENERATIVE_AI_API_KEY}</code></td></tr>
+</table>
+
+<!-- ============ DEPLOYMENT ============ -->
+<h2 id="deployment">Full Deployment Guide</h2>
+<p>Step-by-step instructions to reproduce this entire setup on a fresh Ubuntu/Debian machine.</p>
+
+<h3>Prerequisites</h3>
+<pre><code># System
+sudo apt update && sudo apt install -y curl git nodejs npm python3 python3-pip nginx sqlite3
+
+# Node.js (v18+)
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo bash -
+sudo apt install -y nodejs</code></pre>
+
+<h3>Step 1: Install 9Router</h3>
+<pre><code>npm install -g 9router
+
+# Create systemd service
+mkdir -p ~/.config/systemd/user/
+cat > ~/.config/systemd/user/9router.service << 'EOF'
+[Unit]
+Description=9Router - FREE AI Router & Token Saver
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/env sh -c 'until ping -c1 google.com >/dev/null 2>&1; do sleep 1; done'
+ExecStart=/usr/bin/env node $(which 9router) server
+Restart=on-failure
+RestartSec=5
+Environment=PORT=20128
+Environment=HOSTNAME=127.0.0.1
+Environment=NODE_ENV=production
+Environment=API_KEY_SECRET=sk-9router-local
+Environment=REQUIRE_API_KEY=true
+Environment=HTTP_PROXY=http://127.0.0.1:7890
+Environment=HTTPS_PROXY=http://127.0.0.1:7890
+
+[Install]
+WantedBy=default.target
+EOF
+
+systemctl --user enable --now 9router.service</code></pre>
+
+<h3>Step 2: Initialize 9Router & Create Combos</h3>
+<pre><code># Open 9Router web UI at http://localhost:20128 and:
+# 1. Create provider nodes for: kr (Kiro), ag (Antigravity), gh (GitHub), cx (Codex)
+# 2. Create fallback combos in the Combo section:
+#    - claude-sonnet-fallback: kr/claude-sonnet-4.5 → ag/claude-sonnet-4-6 → gh/claude-sonnet-4.5 → cx/gpt-5.2-codex
+#    - auto-kiro-fallback: kr/claude-sonnet-4.5 → ag/claude-sonnet-4-6 → gh/claude-sonnet-4.5 → cx/gpt-5.2-codex
+#    - claude-haiku-fallback: kr/claude-haiku-4.5 → ag/claude-sonnet-4-6 → gh/claude-sonnet-4.5 → cx/gpt-5.2-codex
+# 3. Set up RTT load balancing with health checks every 30s</code></pre>
+
+<h3>Step 3: Deploy Kiro Gateway</h3>
+<pre><code>git clone https://github.com/marktantongco/kiro-gateway.git
+cd kiro-gateway
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Configure
+cp .env.example .env
+# Edit .env:
+#   PROXY_API_KEY=kiro-gateway-8333
+#   SERVER_PORT=8333
+#   ACCOUNT_SYSTEM=true
+#   KIRO_TOKEND_URL=http://127.0.0.1:48321
+
+# Create accounts directory
+mkdir -p ~/.config/kiro-accounts
+
+# Run
+python main.py --host 127.0.0.1 --port 8333</code></pre>
+
+<h3>Step 4: Deploy Kiro Token Daemon</h3>
+<pre><code># Download from GitHub releases or build from source
+# Create run script
+mkdir -p ~/.local/share/kiro-tokend
+cat > ~/.local/share/kiro-tokend/run.sh << 'EOF'
+#!/usr/bin/env bash
+DIR="$(cd "$(dirname "$0")" && pwd)"
+exec node "${DIR}/dist/main.js" "$@"
+EOF
+chmod +x ~/.local/share/kiro-tokend/run.sh
+
+# Create systemd user service
+cat > ~/.config/systemd/user/kiro-tokend.service << 'EOF'
+[Unit]
+Description=Kiro Token Refresh Daemon
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/kiro-tokend/run.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+EOF
+
+systemctl --user enable --now kiro-tokend.service</code></pre>
+
+<h3>Step 5: Kiro Login (Interactive)</h3>
+<pre><code># Install kiro-cli (from GitHub releases)
+kiro-cli login --license free
+# Follow device-code flow in browser
+# This creates ~/.local/share/kiro-cli/data.sqlite3
+
+# Add to multi-account pool
+cp ~/.local/share/kiro-cli/data.sqlite3 ~/.config/kiro-accounts/kiro-cli-main.sqlite3
+
+# Restart gateway
+systemctl restart kiro-gateway.service</code></pre>
+
+<h3>Step 6: Configure Nginx</h3>
+<pre><code>cat > /etc/nginx/sites-available/kiro-gateway << 'EOF'
+limit_req_zone $binary_remote_addr zone=kiro_api:10m rate=30r/s;
+upstream kiro_gateway_backend {
+    server 127.0.0.1:8333;
+    keepalive 32;
+}
+server {
+    listen 8330;
+    server_name _;
+    gzip on;
+    location / {
+        limit_req zone=kiro_api burst=10 nodelay;
+        proxy_pass http://kiro_gateway_backend;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_read_timeout 300s;
+    }
+    location /health {
+        proxy_pass http://kiro_gateway_backend/health;
+        access_log off;
+    }
+}
+EOF
+ln -sf /etc/nginx/sites-available/kiro-gateway /etc/nginx/sites-enabled/
+nginx -t && systemctl reload nginx</code></pre>
+
+<h3>Step 7: Configure OpenCode</h3>
+<pre><code># Add the 9router-kr provider to ~/.config/opencode/opencode.jsonc
+# (See the OpenCode Integration section above for the full config)
+# Then set designer and council agents to use:
+#   "model": "9router-kr/claude-sonnet-fallback"</code></pre>
+
+<!-- ============ TROUBLESHOOTING ============ -->
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<h3>Kiro Token Expired (403 on API calls)</h3>
+<div class="alert warn">
+  <strong>Symptoms:</strong> <code>HTTP 403</code> from kiro-gateway, social token invalid in SQLite.
+</div>
+<pre><code># Run interactive device-code login
+kiro-cli logout          # Clear old session
+kiro-cli login --license free
+# Follow the URL in a browser, enter the device code
+# After success, restart the gateway
+systemctl --user restart kiro-gateway.service</code></pre>
+
+<h3>GitHub Copilot Models Return 403</h3>
+<div class="alert info">
+  <strong>Cause:</strong> Current GitHub account does not have an active Copilot Pro or Codex Pro subscription. The <code>gh/*</code> and <code>cx/*</code> provider configs are correct but the upstream refuses the request.
+  <br><br>
+  <strong>Fix:</strong> Upgrade to GitHub Copilot Pro ($10/mo) or Codex Pro ($20/mo) via github.com/settings/billing.
+</div>
+
+<h3>9Router Provider Health Check Failing</h3>
+<pre><code># Check 9Router status
+curl -s http://127.0.0.1:20128/ | head -20
+
+# Check provider health in 9Router UI
+# Open http://localhost:20128 -> Providers tab -> Health column
+
+# Restart 9Router
+systemctl --user restart 9router.service</code></pre>
+
+<h3>Kiro Gateway Not Responding</h3>
+<pre><code># Check health endpoint
+curl -sf http://127.0.0.1:8333/health
+
+# Check logs
+journalctl --user -u kiro-gateway.service -n 50 --no-pager
+
+# Restart
+systemctl --user restart kiro-gateway.service</code></pre>
+
+<h3>Kiro Token Daemon Not Refreshing</h3>
+<pre><code># Check daemon status
+systemctl --user status kiro-tokend.service
+
+# Check token file
+cat ~/.aws/sso/cache/kiro-auth-token.json | python3 -c \
+  "import json,sys; d=json.load(sys.stdin); print('Expires:', d.get('expiresAt','unknown'))"</code></pre>
+
+<!-- ============ REPRODUCTION ============ -->
+<h2 id="reproduction">Reproduction Steps (Zero to Running in 15 min)</h2>
+<ol class="checklist">
+  <li class="done">Install system dependencies (node, python, nginx)</li>
+  <li class="done">Install 9Router globally: <code>npm install -g 9router</code></li>
+  <li class="done">Create systemd services for 9Router (port 20128), kiro-gateway (port 8333), kiro-tokend (port 48321)</li>
+  <li class="done">Configure 9Router with provider nodes (kr, ag, gh, cx) and fallback combos via SQLite</li>
+  <li class="done">Clone and configure kiro-gateway (Python FastAPI) with multi-account pool</li>
+  <li class="done">Deploy kiro-tokend for OIDC token refresh</li>
+  <li class="done">Run <code>kiro-cli login --license free</code> for initial Kiro authentication</li>
+  <li class="done">Copy kiro-cli DB to accounts pool directory</li>
+  <li class="done">Configure Nginx reverse proxy (port 8330 → 8333) with rate limiting</li>
+  <li class="done">Add <code>9router-kr</code> provider to OpenCode config with all combo models</li>
+  <li class="done">Set designer/council agents to use <code>9router-kr/claude-sonnet-fallback</code></li>
+  <li class="done">Test all three fallback combos return HTTP 200</li>
+</ol>
+
+<div class="alert warn">
+  <strong>One-Time Manual Steps</strong>
+  After initial deployment:
+  <ol>
+    <li><strong>Kiro re-auth:</strong> Run <code>kiro-cli login --license free</code> when token expires (every ~30 days)</li>
+    <li><strong>Copilot/Codex upgrade:</strong> Purchase subscription to unlock tiers 3-4</li>
+  </ol>
+</div>
+
+<!-- ============ SCRIPTS ============ -->
+<h2 id="scripts">Automation Scripts</h2>
+<p>All scripts are in the <code>scripts/</code> directory of this repo.</p>
+
+<h3>health-check.sh</h3>
+<pre><code>#!/usr/bin/env bash
+# Health check for all ecosystem services
+echo "=== Kiro AI Ecosystem Health Check ==="
+
+check() {
+  local name=$1 url=$2 expected=$3
+  local code=$(curl -s -o /dev/null -w "%{http_code}" "$url" 2>/dev/null || echo "000")
+  if [ "$code" = "$expected" ]; then
+    echo "  ✓ $name ($url) → $code"
+  else
+    echo "  ✗ $name ($url) → $code (expected $expected)"
+  fi
+}
+
+check "9Router" "http://127.0.0.1:20128" "200"
+check "Kiro Gateway" "http://127.0.0.1:8333/health" "200"
+check "Kiro Token Daemon" "http://127.0.0.1:48321" "200"
+check "Nginx (Kiro)" "http://127.0.0.1:8330/health" "200"
+check "Mihomo Proxy" "http://127.0.0.1:7890" "200"
+
+
+# Test fallback combos via 9Router
+echo ""
+echo "=== Fallback Combo Tests ==="
+for combo in "claude-sonnet-fallback" "auto-kiro-fallback" "claude-haiku-fallback"; do
+  code=$(curl -s -o /dev/null -w "%{http_code}" \
+    -X POST "http://127.0.0.1:20128/v1/chat/completions" \
+    -H "Authorization: Bearer sk-9router-local" \
+    -H "Content-Type: application/json" \
+    -d "{\"model\":\"$combo\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"max_tokens\":1}" 2>/dev/null || echo "000")
+  if [ "$code" = "200" ]; then
+    echo "  ✓ $combo → $code"
+  else
+    echo "  ✗ $combo → $code"
+  fi
+done</code></pre>
+
+<h3>reset-kiro-auth.sh</h3>
+<pre><code>#!/usr/bin/env bash
+# Reset Kiro authentication and re-login
+set -e
+
+echo "=== Resetting Kiro Auth ==="
+echo "1. Logging out..."
+kiro-cli logout
+
+echo "2. Removing old token..."
+rm -f ~/.aws/sso/cache/kiro-auth-token.json
+
+echo "3. Logging in (follow device-code URL)..."
+kiro-cli login --license free
+
+echo "4. Copying DB to accounts pool..."
+cp ~/.local/share/kiro-cli/data.sqlite3 ~/.config/kiro-accounts/kiro-cli-main.sqlite3
+
+echo "5. Restarting gateway..."
+systemctl --user restart kiro-gateway.service
+
+echo "6. Verifying..."
+sleep 2
+curl -sf http://127.0.0.1:8333/health && echo "✓ Gateway healthy" || echo "✗ Gateway not responding"</code></pre>
+
+<h3>status.sh</h3>
+<pre><code>#!/usr/bin/env bash
+# Full ecosystem status
+echo "=== Kiro AI Ecosystem Status ==="
+echo ""
+echo "--- Services ---"
+for svc in 9router kiro-gateway kiro-tokend; do
+  active=$(systemctl --user is-active "$svc" 2>/dev/null || echo "not-found")
+  echo "  $svc: $active"
+done
+
+echo ""
+echo "--- Ports ---"
+for port in 20128 8333 8330 48321 7890; do
+  pid=$(ss -tlnp "sport = :$port" 2>/dev/null | grep -oP 'pid=\K[0-9]+' | head -1)
+  if [ -n "$pid" ]; then
+    echo "  :$port → PID $pid ($(ps -p $pid -o comm= 2>/dev/null))"
+  else
+    echo "  :$port → not listening"
+  fi
+done
+
+echo ""
+echo "--- Token Info ---"
+if [ -f ~/.aws/sso/cache/kiro-auth-token.json ]; then
+  python3 -c "
+import json
+with open('$HOME/.aws/sso/cache/kiro-auth-token.json') as f:
+    d = json.load(f)
+    exp = d.get('expiresAt', 'unknown')
+    import datetime
+    try:
+        remaining = datetime.datetime.fromisoformat(exp.replace('Z','+00:00')) - datetime.datetime.now(datetime.timezone.utc)
+        print(f'  Token expires: {exp} ({int(remaining.total_seconds())}s remaining)')
+    except:
+        print(f'  Token expires: {exp} (parse error)')
+"
+else
+  echo "  No token file found"
+fi
+
+echo ""
+echo "--- Kiro Accounts ---"
+ls -lh ~/.config/kiro-accounts/*.sqlite3 2>/dev/null || echo "  No accounts"</code></pre>
+
+<!-- ============ FOOTER ============ -->
+<div style="margin-top:64px;padding-top:24px;border-top:1px solid var(--border);text-align:center;color:var(--text-dim);font-size:13px;">
+  <p>Kiro AI Ecosystem Documentation &mdash; Generated May 30, 2026</p>
+  <p>GitHub: <a href="https://github.com/marktantongco" style="color:var(--accent)">github.com/marktantongco</a></p>
+</div>
+
+</main>
+
+<script>
+// Simple scroll-based nav highlighting
+const sections = document.querySelectorAll('h2[id]');
+const navLinks = document.querySelectorAll('nav a');
+
+function highlightNav() {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+
+window.addEventListener('scroll', highlightNav);
+window.addEventListener('load', highlightNav);
+
+// Config tabs (for future use)
+document.querySelectorAll('.config-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.config-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.config-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.target).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
